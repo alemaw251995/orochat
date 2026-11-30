@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#229ED9">
+  <meta name="description" content="OromoChat — chat with your friends">
+  <title>OromoChat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top">
+        <button class="icon-btn menu-btn" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="brand"><span class="brand-mark">O</span><span>OromoChat</span></div>
+        <button class="icon-btn" id="newChatButton" aria-label="New chat" title="New chat">＋</button>
+      </div>
+      <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search chats" aria-label="Search chats"></label>
+      <div class="chat-list" id="chatList">
+        <button class="chat-list-item active" data-chat="demo" type="button">
+          <span class="list-avatar">O</span>
+          <span class="chat-list-text"><span class="chat-name">OromoChat Demo</span><span class="chat-preview" id="lastPreview">Welcome! Start chatting here.</span></span>
+          <span class="chat-list-meta"><span class="chat-list-time">Now</span><span class="unread-dot"></span></span>
+        </button>
+      </div>
+      <div class="sidebar-footer">Local demo · Messages saved on this device</div>
+    </aside>
+
+    <main class="chat-panel">
+      <header class="chat-header">
+        <button class="icon-btn mobile-menu" id="mobileMenuButton" aria-label="Show chats">☰</button>
+        <div class="header-avatar">O<span class="online-indicator"></span></div>
+        <div class="header-details"><h1>OromoChat Demo</h1><p id="statusText">demo chat</p></div>
+        <div class="header-actions">
+          <button class="icon-btn" id="searchToggle" title="Search messages" aria-label="Search messages">⌕</button>
+          <button class="icon-btn" id="clearButton" title="Clear this chat" aria-label="Clear chat">⋮</button>
+        </div>
+      </header>
+      <div class="message-search hidden" id="messageSearch"><input id="messageSearchInput" type="search" placeholder="Find in messages..."><button class="text-btn" id="closeSearch">Close</button></div>
+      <section class="messages" id="chatArea" aria-live="polite" aria-label="Chat messages">
+        <div class="date-chip">Today</div>
+        <div class="welcome-card"><div class="welcome-logo">O</div><h2>Welcome to OromoChat</h2><p>This is your private local demo chat. Messages you send appear here and are saved on this device.</p></div>
+      </section>
+      <div class="typing-indicator hidden" id="typingIndicator">OromoChat Demo is typing<span>•••</span></div>
+      <form class="composer" id="messageForm">
+        <button class="icon-btn composer-icon" type="button" id="emojiButton" aria-label="Add emoji" title="Emoji">☺</button>
+        <button class="icon-btn composer-icon attach-button" type="button" id="attachButton" aria-label="Attach file" title="Attach">＋</button>
+        <input id="messageInput" type="text" placeholder="Message" autocomplete="off" maxlength="1000" aria-label="Type a message" required>
+        <button class="send-button" type="submit" aria-label="Send message" title="Send"><span class="send-symbol">➤</span></button>
+        <input type="file" id="fileInput" hidden>
+      </form>
+      <div class="emoji-panel hidden" id="emojiPanel" aria-label="Emoji picker"></div>
+      <div class="attach-preview hidden" id="attachPreview"></div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="index.js"></script>
+</body>
+</html>
